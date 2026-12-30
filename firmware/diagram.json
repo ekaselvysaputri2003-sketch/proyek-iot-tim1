@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "Hairi Habibi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -19.2, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -105.3,
+      "left": -178.2,
+      "attrs": { "temperature": "30.1" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 60.8,
+      "left": -258.4,
+      "attrs": {}
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": 190, "left": -200, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 140, "left": 180, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": -20,
+      "left": 220,
+      "attrs": { "color": "yellow", "label": "Lampu" }
+    },
+    { "type": "wokwi-resistor", "id": "r1", "top": 60, "left": 150, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:15", "green", [] ],
+    [ "ldr:VCC", "esp:3V3", "red", [] ],
+    [ "ldr:GND", "esp:GND.1", "black", [] ],
+    [ "ldr:AO", "esp:34", "orange", [] ],
+    [ "pir:VCC", "esp:5V", "red", [] ],
+    [ "pir:GND", "esp:GND.1", "black", [] ],
+    [ "pir:OUT", "esp:27", "blue", [] ],
+    [ "relay:VCC", "esp:5V", "red", [] ],
+    [ "relay:GND", "esp:GND.2", "black", [] ],
+    [ "relay:IN", "esp:26", "purple", [] ],
+    [ "esp:25", "r1:1", "yellow", [] ],
+    [ "r1:2", "led:A", "yellow", [] ],
+    [ "led:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
