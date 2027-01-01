@@ -65,7 +65,8 @@ void jagaKoneksi() {
   cobaMqtt = millis();
 
   String id = "esp32-" + String((uint32_t)ESP.getEfuseMac(), HEX) + String(random(0xffff), HEX);
-  if (mqtt.connect(id.c_str())) {
+  if (mqtt.connect(id.c_str(), TOPIC_STATUS, 1, true, "offline")) {
+    mqtt.publish(TOPIC_STATUS, "online", true);
     mqtt.subscribe(TOPIC_CMD);
     Serial.println("MQTT terhubung");
   } else {
