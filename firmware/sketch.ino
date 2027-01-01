@@ -35,7 +35,7 @@ unsigned long gerakTerakhir = 0, kirimTerakhir = 0, cobaMqtt = 0;
 float bacaLux() {
   int adc = constrain(analogRead(PIN_LDR), 1, 4094);
   float v = adc / 4095.0 * 3.3;
-  float r = 2000.0 * v / (1.0 - v / 3.3);
+    float r = 10000.0 * v / (3.3 - v);
   return pow(50e3 * pow(10, 0.7) / r, 1.0 / 0.7);  // rumus LDR Wokwi
 }
 
