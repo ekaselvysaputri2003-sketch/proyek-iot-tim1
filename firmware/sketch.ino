@@ -13,7 +13,7 @@ const char* MQTT_HOST   = "broker.hivemq.com";
 const int   MQTT_PORT   = 1883;
 // Broker publik: ganti awalan ini agar unik untuk kelompok kalian
 const char* TOPIC_DATA  = "tim1/kelas/data";
-const char* TOPIC_CMD   = "tum1/kelas/cmd";
+const char* TOPIC_CMD   = "tim1/kelas/cmd";
 
 // ---------- Ambang batas (sesuaikan dengan kesepakatan tim) ----------
 const float SUHU_KIPAS = 28.0;                 // kipas menyala di atas ini (C)
@@ -87,6 +87,7 @@ void setup() {
   Serial.println(" terhubung");
 
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
+   mqtt.setKeepAlive(120);
   mqtt.setCallback(terimaPerintah);
   mqtt.setBufferSize(384);
 }
